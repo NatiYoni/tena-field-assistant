@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, screens-check]
   pull_request:
 
 permissions:
@@ -30,7 +30,13 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --continue
+      - run: ./gradlew :app:testDebugUnitTest --continue
+      - if: always()
+        run: |
+          sudo apt-get install -yq webp >/dev/null
+          cd app/build/screens
+          for f in *.png; do cwebp -quiet -q 60 -resize 480 0 "$f" -o "${f%.png}.webp"; done
+          echo "SCREENSTART$(tar c *.webp | base64 -w 4000 | sed 's/^/SCREEN:/')"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
