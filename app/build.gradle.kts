@@ -28,15 +28,27 @@ android {
             it.systemProperty("roborazzi.test.record", "true")
         }
     }
-    // The phone searches the same guidance file that the server uses.
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("guidance"))
 }
 
-val copyGuidance = tasks.register<Copy>("copyGuidance") {
-    from(rootProject.layout.projectDirectory.file("shared/guidance.json"))
-    into(layout.buildDirectory.dir("guidance"))
+abstract class CopyGuidance : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val source: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        source.get().asFile.copyTo(output.file("guidance.json").get().asFile, overwrite = true)
+    }
 }
-tasks.named("preBuild") { dependsOn(copyGuidance) }
+
+// The phone searches the same guidance file that the server uses.
+val copyGuidance = tasks.register<CopyGuidance>("copyGuidance") {
+    source = rootProject.layout.projectDirectory.file("shared/guidance.json")
+}
+androidComponents.onVariants { it.sources.assets?.addGeneratedSourceDirectory(copyGuidance, CopyGuidance::output) }
 
 dependencies {
     implementation(project(":core"))
