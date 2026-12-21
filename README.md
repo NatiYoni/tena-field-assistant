@@ -10,7 +10,8 @@ child.** The guidance is a short paraphrase of public documents, and all names i
 
 - Keeps a list of children and their visits on the phone. Everything except written AI answers works with no connection.
 - Gives each visit a level (home care, follow up, treat today, refer urgently) while the form is being filled in.
-- Says "something is missing" when a needed measurement was not taken, instead of treating it as normal.
+- Says "something is missing" when a needed measurement was not taken, and will not save a visit until the worker says
+  the danger signs were checked.
 - Sends changes when a connection appears, and asks the worker to choose when two people edited the same child.
 - Searches the guidance in English or Amharic on the phone. With a connection, the server can answer in a few
   sentences and show the passages behind them.
