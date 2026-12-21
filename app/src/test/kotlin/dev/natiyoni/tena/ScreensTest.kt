@@ -2,7 +2,7 @@ package dev.natiyoni.tena
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -37,6 +37,8 @@ class ScreensTest {
     private val app get() = RuntimeEnvironment.getApplication() as TestApp
 
     private fun picture(name: String) = compose.onRoot().captureRoboImage("build/screens/$name.png")
+    /** The database answers on its own thread, so its results need waiting for. */
+    private fun await(text: String) = compose.waitUntil(5_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
     private fun born(monthsAgo: Long) = LocalDate.now().minusMonths(monthsAgo).toString()
 
     private fun seed() = runBlocking {
@@ -57,6 +59,7 @@ class ScreensTest {
     @Test
     fun `first run explains itself`() {
         start()
+        await("No children yet")
         compose.onNodeWithText("No children yet").assertIsDisplayed()
         picture("empty")
     }
@@ -71,6 +74,7 @@ class ScreensTest {
         compose.onNodeWithText("Age in months").performTextInput("10")
         picture("child-form")
         compose.onNodeWithText("Save").performClick()
+        await("New visit")
         compose.onNodeWithText("New visit").performClick()
 
         compose.onNodeWithText("Save visit").performClick()
@@ -84,6 +88,7 @@ class ScreensTest {
         compose.onNodeWithText("Refer urgently").assertIsDisplayed()
         picture("visit-form")
         compose.onNodeWithText("Save visit").performClick()
+        await("Waiting to send")
         compose.onNodeWithText("Waiting to send").assertIsDisplayed()
         picture("child")
     }
@@ -91,12 +96,14 @@ class ScreensTest {
     @Test
     fun `list puts conflicts and urgent children first`() {
         seed(); start()
+        await("Hana Tesfaye")
         picture("children")
         compose.onNodeWithText("Abel Mulu").performClick()
+        await("Keep mine")
         compose.onNodeWithText("Keep mine").assertIsDisplayed()
         picture("conflict")
         compose.onNodeWithText("Keep theirs").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("Abel Mulugeta").fetchSemanticsNodes().isNotEmpty() }
+        await("Abel Mulugeta")
     }
 
     @Test
@@ -104,6 +111,7 @@ class ScreensTest {
         start()
         compose.onNodeWithText("Guidance").performClick()
         compose.onNodeWithText("Search the guidance").performTextInput("baby had convulsions, how do I count breaths")
+        await("Counting breaths")
         compose.onNodeWithText("Counting breaths").assertExists()
         compose.onNodeWithText("That sounds like a danger sign", substring = true).assertIsDisplayed()
         picture("guidance")
@@ -112,6 +120,7 @@ class ScreensTest {
     @Test
     fun `sync screen`() {
         seed(); start()
+        await("Hana Tesfaye")
         compose.onNodeWithText("Sync").performClick()
         picture("sync")
     }
@@ -119,6 +128,7 @@ class ScreensTest {
     @Test
     fun `dark theme`() {
         seed(); start(dark = true)
+        await("Hana Tesfaye")
         picture("children-dark")
     }
 
@@ -126,8 +136,10 @@ class ScreensTest {
     @Config(qualifiers = "am-w411dp-h891dp-420dpi", fontScale = 1.3f)
     fun `Amharic with large text`() {
         seed(); start()
+        await("Hana Tesfaye")
         picture("children-am")
         compose.onNodeWithText("Hana Tesfaye").performClick()
+        await("አዲስ ጉብኝት")
         compose.onNodeWithText("አዲስ ጉብኝት").performClick()
         picture("visit-form-am")
     }
