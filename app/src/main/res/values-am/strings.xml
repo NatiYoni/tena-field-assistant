@@ -40,6 +40,8 @@
     <string name="q_vomit">ሁሉንም ያስመልሳል</string>
     <string name="q_convulsions">በዚህ ሕመም መንቀጥቀጥ</string>
     <string name="q_lethargic">በጣም ይተኛል ወይም ራሱን ስቷል</string>
+    <string name="q_danger_checked">አራቱንም ምልክቶች አይቻለሁ</string>
+    <string name="danger_unchecked">ከማስቀመጥዎ በፊት አራቱን የአደጋ ምልክቶች ያረጋግጡ።</string>
     <string name="section_cough">ሳል ወይም የመተንፈስ ችግር</string>
     <string name="q_cough">ሳል ወይም የመተንፈስ ችግር አለው</string>
     <string name="q_breaths">በአንድ ደቂቃ ውስጥ ያሉ ትንፋሾች</string>

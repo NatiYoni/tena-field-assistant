@@ -1,8 +1,10 @@
 package dev.natiyoni.tena
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -62,7 +64,7 @@ class ScreensTest {
     @Test
     fun `add a child, record a visit with a danger sign and see the result`() {
         start()
-        compose.onNodeWithText("Add child").performClick()
+        compose.onNodeWithContentDescription("Add child").performClick()
         compose.onNodeWithText("Save").performClick()
         compose.onNodeWithText("Enter the child's name.").assertIsDisplayed()
         compose.onNodeWithText("Child's name").performTextInput("Liya Abera")
@@ -71,6 +73,9 @@ class ScreensTest {
         compose.onNodeWithText("Save").performClick()
         compose.onNodeWithText("New visit").performClick()
 
+        compose.onNodeWithText("Save visit").performClick()
+        compose.onNodeWithText("Check for the four danger signs before saving.").assertIsDisplayed()
+        compose.onAllNodesWithText("No warning signs found").assertCountEquals(0)
         compose.onNodeWithText("Has a cough or difficult breathing").performScrollTo().performClick()
         compose.onNodeWithText("Something is missing").assertIsDisplayed()
         compose.onNodeWithText("Breaths in one minute").performScrollTo().performTextInput("52")

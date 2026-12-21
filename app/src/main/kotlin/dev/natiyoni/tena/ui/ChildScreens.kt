@@ -80,13 +80,13 @@ fun ChildrenScreen(app: TenaApp, onOpen: (String) -> Unit, onAdd: () -> Unit, on
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onAdd,
-                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) },
+                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.add_child)) },
                 text = { Text(stringResource(R.string.add_child)) },
             )
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Row(
+            if (waiting.isNotEmpty() || !children.isNullOrEmpty()) Row(
                 Modifier.fillMaxWidth().clickable(onClick = onSync).heightIn(min = 48.dp).padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

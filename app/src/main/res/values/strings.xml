@@ -40,6 +40,8 @@
     <string name="q_vomit">Vomits everything</string>
     <string name="q_convulsions">Convulsions in this illness</string>
     <string name="q_lethargic">Very sleepy or unconscious</string>
+    <string name="q_danger_checked">I checked for all four signs</string>
+    <string name="danger_unchecked">Check for the four danger signs before saving.</string>
     <string name="section_cough">Cough or difficult breathing</string>
     <string name="q_cough">Has a cough or difficult breathing</string>
     <string name="q_breaths">Breaths in one minute</string>

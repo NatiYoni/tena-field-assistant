@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import dev.natiyoni.tena.R
 import dev.natiyoni.tena.TenaApp
 import dev.natiyoni.tena.core.Assessment
+import dev.natiyoni.tena.core.Level
 import dev.natiyoni.tena.core.SkinPinch
 import dev.natiyoni.tena.core.triage
 import dev.natiyoni.tena.data.json
@@ -45,6 +46,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class VisitDraft(
     val answers: Assessment,
+    /** Switches start at "no", so the worker has to say that the danger signs were really looked for. */
+    val dangerChecked: Boolean = false,
     val breaths: String = "",
     val diarrhoea: Boolean = false,
     val diarrhoeaDays: String = "",
@@ -57,7 +60,9 @@ data class VisitDraft(
     val breathsWrong get() = answers.cough && breaths.isNotEmpty() && breaths.toIntOrNull() !in 10..150
     val temperatureWrong get() = temperature.isNotEmpty() && (temperature.toDoubleOrNull() ?: 0.0) !in 30.0..45.0
     val muacWrong get() = muac.isNotEmpty() && muac.toIntOrNull() !in 60..250
-    val canSave get() = !daysMissing && !breathsWrong && !temperatureWrong && !muacWrong
+    private val dangerFound = with(answers) { unableToDrink || vomitsEverything || convulsions || lethargicOrUnconscious }
+    val dangerUnchecked get() = !dangerChecked && !dangerFound
+    val canSave get() = !dangerUnchecked && !daysMissing && !breathsWrong && !temperatureWrong && !muacWrong
 
     /** Answers in a closed section are dropped, so a cough that was switched off cannot leave stridor behind. */
     fun toAssessment(): Assessment = answers.copy(
@@ -111,7 +116,12 @@ fun VisitForm(draft: VisitDraft, onChange: (VisitDraft) -> Unit, showErrors: Boo
             Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
                 Column(Modifier.imePadding()) {
                     // Always in view, so a danger sign ticked at the top is never scrolled away.
-                    LevelBand(result.level, result.findings.take(3), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, showBody = false)
+                    val live = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                    val nothingYet = draft.dangerUnchecked && result.level == Level.HOME_CARE
+                    if (nothingYet || (showErrors && draft.dangerUnchecked)) {
+                        Notice(stringResource(R.string.danger_unchecked), live.padding(start = 16.dp, top = 16.dp, end = 16.dp))
+                    }
+                    if (!nothingYet) LevelBand(result.level, result.findings.take(3), live, showBody = false)
                     Button(onSave, Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).heightIn(min = 56.dp), enabled = !saving) {
                         Text(stringResource(R.string.save_visit))
                     }
@@ -125,6 +135,7 @@ fun VisitForm(draft: VisitDraft, onChange: (VisitDraft) -> Unit, showErrors: Boo
             YesNoRow(R.string.q_vomit, a.vomitsEverything) { set { copy(vomitsEverything = it) } }
             YesNoRow(R.string.q_convulsions, a.convulsions) { set { copy(convulsions = it) } }
             YesNoRow(R.string.q_lethargic, a.lethargicOrUnconscious) { set { copy(lethargicOrUnconscious = it) } }
+            YesNoRow(R.string.q_danger_checked, draft.dangerChecked) { onChange(draft.copy(dangerChecked = it)) }
 
             SectionTitle(R.string.section_cough)
             YesNoRow(R.string.q_cough, a.cough) { set { copy(cough = it) } }
