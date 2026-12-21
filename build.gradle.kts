@@ -1,6 +1,2 @@
-// The Android and KSP plugins are declared in app/ only, so `-PcoreOnly` never needs Google's repository.
-plugins {
-    alias(libs.plugins.kotlin.compose) apply false
-    alias(libs.plugins.kotlin.jvm) apply false
-    alias(libs.plugins.kotlin.serialization) apply false
-}
+// Plugins are declared in each module. The Android plugin has to load next to the Kotlin one, and keeping both in app/
+// means `-PcoreOnly` never needs Google's repository.

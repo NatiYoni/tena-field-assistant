@@ -30,7 +30,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug
+      - run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --continue
       - if: always()
         uses: actions/upload-artifact@v4
         with:
