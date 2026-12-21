@@ -1,0 +1,65 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
+}
+
+android {
+    namespace = "dev.natiyoni.tena"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "dev.natiyoni.tena"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    buildFeatures { compose = true }
+    androidResources { generateLocaleConfig = true }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.systemProperty("robolectric.graphicsMode", "NATIVE")
+            it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+            it.systemProperty("roborazzi.test.record", "true")
+        }
+    }
+    // The phone searches the same guidance file that the server uses.
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("guidance"))
+}
+
+val copyGuidance = tasks.register<Copy>("copyGuidance") {
+    from(rootProject.layout.projectDirectory.file("shared/guidance.json"))
+    into(layout.buildDirectory.dir("guidance"))
+}
+tasks.named("preBuild") { dependsOn(copyGuidance) }
+
+dependencies {
+    implementation(project(":core"))
+    implementation(platform(libs.compose.bom))
+    implementation(libs.activity.compose)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.ui)
+    implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.navigation.compose)
+    implementation(libs.okhttp)
+    implementation(libs.room.ktx)
+    implementation(libs.room.runtime)
+    implementation(libs.serialization.json)
+    implementation(libs.work.runtime)
+    ksp(libs.room.compiler)
+
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.junit4)
+    testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    debugImplementation(libs.compose.ui.test.manifest)
+}

@@ -1,0 +1,118 @@
+{
+  "notice": "Short paraphrases for a software demo. Not clinical advice, and not checked by a clinician.",
+  "sources": {
+    "imnci": {
+      "title": "IMNCI Chart Booklet, Zimbabwe adaptation, 2016 (hosted by WHO)",
+      "url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ZWE-CH-14-01-OPERATIONALGUIDANCE-2016-eng-IMNCI-Chart-Booklet.pdf"
+    },
+    "hep": {
+      "title": "Integrated Management of Newborn and Childhood Illness, Ethiopian Health Extension Programme module (OpenLearn Create)",
+      "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=245&section=1.7"
+    }
+  },
+  "passages": [
+    {
+      "id": "danger-signs",
+      "title": "General danger signs",
+      "source": "imnci",
+      "page": 1,
+      "text": "For a child aged 2 months up to 5 years, check for four general danger signs: the child cannot drink or breastfeed, vomits everything, has had convulsions in this illness or is convulsing now, or is lethargic or unconscious. Any one of these signs means very severe disease and urgent referral.",
+      "keywords_en": "danger signs emergency refer unconscious sleepy fits",
+      "keywords_am": "የአደጋ ምልክት ምልክቶች አደገኛ ሪፈር መጠጣት መጥባት ማስመለስ መንቀጥቀጥ ራስን መሳት"
+    },
+    {
+      "id": "check-drinking",
+      "title": "Checking whether a child can drink",
+      "source": "hep",
+      "page": null,
+      "text": "Ask the mother if the child can drink or breastfeed, then offer breast milk or water and watch whether the child sucks and swallows. If a breastfed child has a blocked nose, clear the nose and check again.",
+      "keywords_en": "able breastfeed breastfeeding feeding suck swallow blocked nose",
+      "keywords_am": "ልጁ መጠጣት መጥባት ይችላል መዋጥ አፍንጫ ጡት"
+    },
+    {
+      "id": "check-vomiting",
+      "title": "What counts as vomiting everything",
+      "source": "hep",
+      "page": null,
+      "text": "Vomiting everything means the child vomits every time he or she takes food or fluid. A child who vomits several times but keeps some fluid down does not have this danger sign. If unsure, offer a drink and watch.",
+      "keywords_en": "vomit throwing up keeps fluid down",
+      "keywords_am": "ማስመለስ ያስመልሳል ትውከት ሁሉንም"
+    },
+    {
+      "id": "fast-breathing",
+      "title": "Counting breaths",
+      "source": "imnci",
+      "page": 2,
+      "text": "Count breaths for a child with cough or difficult breathing while the child is calm. Fast breathing is 50 breaths per minute or more from 2 months up to 12 months of age, and 40 or more from 12 months up to 5 years.",
+      "keywords_en": "respiratory rate breathing pneumonia minute cough",
+      "keywords_am": "አተነፋፈስ ትንፋሽ መቁጠር ፈጣን በደቂቃ ሳል የሳንባ ምች"
+    },
+    {
+      "id": "cough-classification",
+      "title": "Cough or difficult breathing",
+      "source": "imnci",
+      "page": 2,
+      "text": "In a child with cough or difficult breathing, a general danger sign or stridor when calm means severe pneumonia or very severe disease and urgent referral. Fast breathing or chest indrawing without those signs is classified as pneumonia and needs treatment. With none of these signs it is a cough or cold.",
+      "keywords_en": "pneumonia chest indrawing stridor wheeze cold",
+      "keywords_am": "ሳል የሳንባ ምች ደረት መተንፈስ ጉንፋን"
+    },
+    {
+      "id": "dehydration",
+      "title": "Diarrhoea and dehydration signs",
+      "source": "imnci",
+      "page": 3,
+      "text": "In a child with diarrhoea, severe dehydration is two or more of: lethargic or unconscious, sunken eyes, not able to drink or drinking poorly, skin pinch going back very slowly (longer than 2 seconds). Some dehydration is two or more of: restless or irritable, sunken eyes, drinking eagerly or thirsty, skin pinch going back slowly.",
+      "keywords_en": "dehydrated diarrhea loose stool thirsty skin pinch",
+      "keywords_am": "ተቅማጥ ድርቀት የውሃ እጥረት የሰረጎዱ ዓይኖች ጥማት ቆዳ"
+    },
+    {
+      "id": "long-diarrhoea",
+      "title": "Diarrhoea for 14 days or blood in the stool",
+      "source": "imnci",
+      "page": 3,
+      "text": "Diarrhoea that has lasted 14 days or more is persistent diarrhoea. Diarrhoea with blood in the stool is classified as dysentery. Both need treatment and follow-up.",
+      "keywords_en": "persistent dysentery bloody diarrhea two weeks",
+      "keywords_am": "ተቅማጥ ደም በሰገራ 14 ቀን የቆየ"
+    },
+    {
+      "id": "home-fluids",
+      "title": "Fluids at home for diarrhoea without dehydration",
+      "source": "imnci",
+      "page": null,
+      "text": "For a child with diarrhoea and no dehydration, the home care rules are to give extra fluid, as much as the child will take, give zinc, continue feeding, and know when to return.",
+      "keywords_en": "ORS oral rehydration salts zinc home care plan A diarrhea feeding",
+      "keywords_am": "ተቅማጥ ፈሳሽ ኦአርኤስ ዚንክ ቤት ውስጥ መመገብ"
+    },
+    {
+      "id": "fever",
+      "title": "Fever",
+      "source": "imnci",
+      "page": 4,
+      "text": "A child has fever if there is a history of fever, the child feels hot, or the temperature under the arm is 37.5 °C or above. Fever with a general danger sign or a stiff neck means very severe febrile disease and urgent referral. Fever present every day for more than 7 days needs referral for assessment.",
+      "keywords_en": "temperature hot malaria stiff neck",
+      "keywords_am": "ትኩሳት ሙቀት ወባ አንገት መገተር"
+    },
+    {
+      "id": "muac",
+      "title": "Arm measurement and swelling of the feet",
+      "source": "imnci",
+      "page": 6,
+      "text": "For children aged 6 months or older, a mid-upper arm circumference (MUAC) below 115 mm, or swelling of both feet, is classified as severe acute malnutrition. A MUAC from 115 mm to below 125 mm is moderate acute malnutrition. 125 mm or more is normal.",
+      "keywords_en": "MUAC tape malnutrition thin oedema swelling arm",
+      "keywords_am": "የክንድ ልኬት ሙአክ ምግብ እጥረት እብጠት እግር"
+    },
+    {
+      "id": "return-immediately",
+      "title": "When the mother should come back at once",
+      "source": "imnci",
+      "page": 38,
+      "text": "Tell the mother to return immediately if the child cannot drink or breastfeed, becomes sicker, develops a fever, or has convulsions. For a cough, also return for fast or difficult breathing. For diarrhoea, also return for blood in the stool or drinking poorly.",
+      "keywords_en": "return come back follow up mother advice",
+      "keywords_am": "መመለስ እናት ወዲያውኑ መቼ ምክር"
+    }
+  ],
+  "danger_phrases": {
+    "en": ["convuls", "seizure", "unconscious", "not waking", "won't wake", "can't wake", "cannot drink", "can't drink", "not drinking", "unable to drink", "cannot breastfeed", "can't breastfeed", "not breastfeeding", "vomits everything", "vomiting everything", "lethargic", "stiff neck", "stridor", "having fits", "had a fit"],
+    "am": ["ራሱን ስ", "ራሷን ስ", "ራስን መሳት", "እየተንቀጠቀጠ", "ያንቀጠቅጠ", "መንቀጥቀጥ", "መጠጣት አይችል", "መጠጣት አትችል", "መጥባት አይችል", "መጥባት አትችል", "ሁሉንም ያስመል", "ሁሉንም ታስመል", "አይነቃም", "አትነቃም"]
+  }
+}

@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The three bands of the chart booklet: refer, treat, care at home. -->
+    <path android:fillColor="#F5A8BE" android:pathData="M34,36h40v10h-40z" />
+    <path android:fillColor="#F6D667" android:pathData="M34,49h40v10h-40z" />
+    <path android:fillColor="#A5D6A0" android:pathData="M34,62h40v10h-40z" />
+</vector>
